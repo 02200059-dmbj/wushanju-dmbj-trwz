@@ -1,1021 +1,482 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>喜来眠官网</title>
-    <style>
-        *{margin:0;padding:0;box-sizing:border-box;font-family:"思源宋体",serif;}
-        html {scroll-behavior: smooth;}
-        body{background:#f6f9f7;color:#2c3833;line-height:1.7}
-        header{
-            height:100vh;
-            background:linear-gradient(rgba(0,30,20,0.6)),url('https://images.unsplash.com/photo-1506744038136-46273834b3fb') center/cover no-repeat;
-            color:#fff;
-            display:flex;
-            flex-direction:column;
-            align-items:center;
-            justify-content:center;
-            text-align:center;
-            padding:20px;
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">吴山居 | 西子湖畔，旧宅归期<style>
+        /* 全局样式重置 & 基础配置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "思源宋体", "宋体", serif;
         }
-        .header-title{font-size:48px;margin-bottom:12px;letter-spacing:8px}
-        .header-sub{font-size:18px;opacity:0.9;margin-bottom:30px}
-        .jump-btn{
-            border:1px solid #fff;
-            padding:12px 36px;
-            text-decoration:none;
-            color:#fff;
-            transition:0.3s;
+
+        :root {
+            --wushanju-brown: #3A342E;
+            --wushanju-beige: #F5F0E6;
+            --wushanju-dark: #221F1C;
+            --wushanju-red: #8C2E2E;
+            --wushanju-gray: #7A746F;
+            --shadow: 0 4px 20px rgba(0,0,0,0.15);
         }
-        .jump-btn:hover{background:rgba(255,255,0.2)}
-        nav{
-            background:#2c3833;
-            position:sticky;
-            top:0;
-            z-index:99;
+
+        body {
+            background-color: var(--wushanju-beige);
+            color: var(--wushanju-brown);
+            line-height: 1.8;
+            overflow-x: hidden;
         }
-        .nav-wrap{
-            max-width:1200px;
-            margin:0 auto;
-            display:flex;
-            justify-content:center;
-            flex-wrap:wrap;
-            gap:2px;
+
+        a {
+            text-decoration: none;
+            color: inherit;
         }
-        nav a{
-            color:#e6eee9;
-            text-decoration:none;
-            padding:16px 22px;
-            display:block;
-            transition:0.3s
+
+        ul {
+            list-style: none;
         }
-        nav a:hover{background:#42594f}
-        section{max-width:1200px;margin:0 auto;padding:60px 20px}
-        .sec-title{
-            text-align:center;
-            font-size:32px;
-            margin-bottom:40px;
-            color:#36574b;
-            position:relative
-        }
-        .sec-title::after{
-            content:"";
-            width:80px;
-            height:2px;
-            background:#6a9987;
-            display:block;
-            margin:12px auto
-        }
-        /* 农家乐轮播 */
-        .about-box{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-        .about-slider {
-            position: relative;
+
+        /* 顶部导航栏 */
+        header {
             width: 100%;
-            border-radius: 8px;
+            height: 70px;
+            background-color: var(--wushanju-dark);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--wushanju-beige);
+            font-size: 24px;
+            letter-spacing: 4px;
+            font-weight: 500;
+        }
+
+        .logo span {
+            font-size: 14px;
+            opacity: 0.7;
+            letter-spacing: 2px;
+            margin-left: 10px;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-list li a {
+            color: var(--wushanju-beige);
+            font-size: 15px;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-list li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--wushanju-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-list li a:hover::after {
+            width: 100%;
+        }
+
+        /* 首页横幅 */
+        .banner {
+            width: 100%;
+            height: 100vh;
+            background-color: var(--wushanju-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin-top: 70px;
             overflow: hidden;
         }
-        .slider-wrapper {
-            position: relative;
-            width: 100%;
-            padding-top: 75%;
-        }
-        .slider-img {
+
+        .banner::before {
+            content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 0.5s ease;
+            background: radial-gradient(ellipse at center, rgba(58,52,46,0.3) 0%, rgba(34,31,28,0.9) 100%);
+            z-index: 1;
         }
-        .slider-img.active {
-            opacity: 1;
-        }
-        .slider-dots {
-            position: absolute;
-            bottom: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 8px;
-        }
-        .dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(255,255,0.5);
-            cursor: pointer;
-        }
-        .dot.active {
-            background: #6a9987;
-        }
-        /* 菜单 */
-        .menu-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-        .menu-item{
-            background:#edf3f0;
-            padding:20px;
-            border-left:4px solid #6a9987;
-            cursor:pointer;
-            transition:0.3s;
-            border-radius:4px;
-        }
-        .menu-item:hover{
-            transform:translateY(-5px);
-            box-shadow:0 4px 15px #dde3e0;
-        }
-        .menu-item h3{margin-bottom:8px;color:#36574b}
-        /* 菜品弹窗 */
-        .food-modal{
-            display:none;
-            position:fixed;
-            top:0;
-            left:0;
-            width:100%;
-            height:100%;
-            background:rgba(0,0,0.7);
-            z-index:999;
-            align-items:center;
-            justify-content:center;
-            padding:20px;
-        }
-        .modal-content{
-            background:#fff;
-            max-width:600px;
-            width:100%;
-            border-radius:12px;
-            overflow:hidden;
-        }
-        .modal-img{width:100%;height:300px;object-fit:cover}
-        .modal-text{padding:24px}
-        .modal-text h3{font-size:24px;margin-bottom:12px;color:#36574b}
-        .close-btn{
-            display:block;
-            width:100%;
-            padding:12px;
-            border:none;
-            background:#42594f;
-            color:#fff;
-            font-size:16px;
-            cursor:pointer;
-        }
-        /* 人物板块 */
-        .char-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;text-align:center}
-        .char-card img{
-            width:180px;height:180px;object-fit:cover;border-radius:50%;margin-bottom:16px
-        }
-        .guest-title{
-            text-align:center;
-            font-size:26px;
-            margin:50px 0 30px;
-            color:#36574b;
-            position:relative
-        }
-        .guest-title::after{
-            content:"";
-            width:60px;
-            height:2px;
-            background:#6a9987;
-            display:block;
-            margin:10px auto
-        }
-        /* 预定板块 */
-        .book-box{
-            background:#edf3f0;
-            padding:40px;
-            border-radius:8px;
-            text-align:center;
-        }
-        .book-desc{font-size:18px;margin-bottom:20px;line-height:2}
-        .book-btn{
-            background:#42594f;
-            color:#fff;
-            border:none;
-            padding:14px 40px;
-            font-size:18px;
-            border-radius:6px;
-            cursor:pointer;
-            transition:0.3s;
-        }
-        .book-btn:hover{background:#36574b}
-        /* 留言 */
-        .msg-name-input{
-            width:100%;
-            padding:14px;
-            border:1px solid #c8d8d2;
-            border-radius:6px;
-            margin-bottom:12px;
-            font-size:16px;
-        }
-        .msg-input{
-            width:100%;
-            padding:14px;
-            border:1px solid #c8d8d2;
-            border-radius:6px;
-            margin-bottom:12px;
-            resize:none;
-            min-height:120px
-        }
-        .submit{
-            background:#42594f;
-            color:white;
-            border:none;
-            padding:12px 30px;
-            cursor:pointer;
-            border-radius:4px;
-        }
-        .msg-list{margin-top:30px;display:flex;flex-direction:column;gap:12px}
-        .msg-item{
-            background:#edf3f0;
-            padding:16px;
-            border-radius:6px;
-        }
-        .msg-user{font-size:14px;color:#6a9987;margin-bottom:6px}
-        /* 地址 */
-        .address-box{
-            background:#edf3f0;
-            padding:40px;
-            border-radius:8px;
-            text-align:center;
-            margin-top:40px;
-        }
-        footer{
-            background:#2c3833;
-            color:#b9c9c2;
-            text-align:center;
-            padding:40px 20px;
-            margin-top:40px
-        }
-        /* 抽奖模块 米黄复古不变 */
-        .lottery-wrap{
-            margin-top:30px;
-            background:#fff8e8;
-            padding:30px;
-            border-radius:10px;
-            text-align:center;
-        }
-        .lottery-title{
-            font-size:26px;
-            color:#8b572a;
-            text-align:center;
-            margin-bottom:16px;
-        }
-        .rate-text{
-            font-size:17px;
-            line-height:2;
-            margin-bottom:20px;
-        }
-        .draw-main-btn{
-            background:#d47500;
-            color:#fff;
-            border:none;
-            padding:13px 36px;
-            font-size:17px;
-            border-radius:6px;
-            cursor:pointer;
-            margin-bottom:12px;
-        }
-        .draw-main-btn:hover{
-            background:#b66000;
-        }
-        .record-btn{
-            background:#507c68;
-            color:#fff;
-            border:none;
-            padding:11px 32px;
-            font-size:16px;
-            border-radius:6px;
-            cursor:pointer;
-        }
-        .record-btn:hover{
-            background:#3f6354;
-        }
-        /* 弹窗通用遮罩 */
-        .lottery-mask, .record-mask, .goods-mask, .tip-mask{
-            position:fixed;
-            top:0;
-            left:0;
-            width:100%;
-            height:100%;
-            background:rgba(0,0,0.65);
-            z-index:1000;
-            display:none;
-            align-items:center;
-            justify-content:center;
-        }
-        .lottery-dialog, .record-dialog, .tip-dialog{
-            background:#fff;
-            width:440px;
-            padding:30px;
-            border-radius:12px;
-        }
-        .lottery-dialog h3, .record-dialog h3, .tip-dialog h3{
-            color:#36574b;
-            margin-bottom:20px;
-            text-align:center;
-        }
-        #lotCodeInput{
-            width:100%;
-            padding:12px;
-            border:1px solid #ccc;
-            border-radius:6px;
-            font-size:16px;
-            margin-bottom:15px;
-        }
-        .tip-text{
-            color:#c82423;
-            margin-bottom:15px;
-            display:none;
-        }
-        .prize-show{
-            font-size:20px;
-            color:#d47500;
-            text-align:center;
-            font-weight:bold;
-            margin:18px 0;
-            display:none;
-        }
-        .tip-save{
-            font-size:15px;
-            color:#c82423;
-            text-align:center;
-            display:none;
-            margin-bottom:15px;
-        }
-        .dialog-btns{
-            display:flex;
-            gap:12px;
-            justify-content:flex-end;
-        }
-        .dialog-btns button{
-            padding:10px 24px;
-            border-radius:5px;
-            border:none;
-            cursor:pointer;
-            font-size:15px;
-        }
-        .submit-code-btn{
-            background:#42594f;
-            color:#fff;
-        }
-        .close-code-btn{
-            background:#ddd;
-            color:#222;
-        }
-        /* 中奖记录弹窗 */
-        .record-list{
-            max-height:300px;
-            overflow-y:auto;
-            border:1px solid #eee;
-            padding:10px;
-            margin-bottom:20px;
-        }
-        .record-item{
-            padding:6px 0;
-            border-bottom:1px solid #eee;
-            font-size:14px;
-        }
-        .empty-tip{
-            text-align:center;
-            color:#777;
-            padding:20px 0;
-        }
-        /* 周边图片弹窗样式 */
-        .goods-box{
-            max-width:900px;
-            width:100%;
-        }
-        .goods-img{
-            width:100%;
-            display:block;
-            border-radius:8px;
-        }
-        .goods-close{
-            margin-top:15px;
-            width:100%;
-            padding:12px;
-            border:none;
-            background:#6a9987;
-            color:#fff;
-            font-size:16px;
-            border-radius:6px;
-            cursor:pointer;
-        }
-        .goods-close:hover{
-            background:#42594f;
-        }
-        .look-btn{
-            background:#6a9987;
-            color:#fff;
-            border:none;
-            padding:4px 12px;
-            margin-left:12px;
-            border-radius:4px;
-            cursor:pointer;
-        }
-        /* 页面加载提示弹窗 */
-        .tip-dialog p{
-            font-size:17px;
-            line-height:1.8;
-            text-align:center;
-            color:#2c3833;
-            margin-bottom:25px;
-        }
-        .tip-close-btn{
-            display:block;
-            margin:0 auto;
-            padding:10px 36px;
-            border:none;
-            background:#42594f;
-            color:#fff;
-            border-radius:6px;
-            font-size:16px;
-            cursor:pointer;
-        }
-        .tip-close-btn:hover{
-            background:#36574b;
-        }
-        /* 回到顶部按钮 */
-        .back-top{
-            position:fixed;
-            bottom:30px;
-            right:30px;
-            width:48px;
-            height:48px;
-            background:#42594f;
-            color:#fff;
-            border-radius:50%;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            text-decoration:none;
-            font-size:20px;
-            z-index:98;
-        }
-        /* 移动端适配 */
-        @media (max-width:768px){
-            .about-box{grid-template-columns:1fr;}
-            .header-title{font-size:32px;letter-spacing:4px;}
-            .sec-title{font-size:26px;}
-            .guest-title{font-size:22px;}
-            nav a{padding:12px 14px;font-size:14px;}
-        }
-    </style>
-</head>
-<body>
-    <!-- 回到顶部 -->
-    <a href="#" class="back-top">↑</a>
-    <!-- 页面进入提示弹窗 加载提示 -->
-    <div class="tip-mask" id="tipMask" style="display:flex;">
-        <div class="tip-dialog">
-            <h3>温馨提示</h3>
-            <p>如果部分页面显示空白，请耐心等待加载片刻，并非出现bug，只是图片资源加载速度较慢～</p>
-            <button class="tip-close-btn" onclick="closeTipModal()">我知道啦</button>
-        </div>
-    </div>
-    <!-- 首页横幅 -->
-    <header>
-        <h1 class="header-title">喜来眠官网</h1>
-        <p class="header-sub">雨村小院 · 三人三餐四季</p>
-        <a href="#main" class="jump-btn">进入山居</a>
-    </header>
-    <!-- 导航栏 -->
-    <nav id="main">
-        <div class="nav-wrap">
-            <a href="#about">农家乐简介</a>
-            <a href="#character">小院三人</a>
-            <a href="#book">线上预定</a>
-            <a href="#food">家常菜单</a>
-            <a href="#activity">稻米活动</a>
-            <a href="#message">留言打卡</a>
-        </div>
-    </nav>
-    <!-- 农家乐简介 -->
-    <section id="about">
-        <h2 class="sec-title">农家乐简介</h2>
-        <div class="about-box">
-            <div>
-                <p>群山环抱，溪水绕门，雨村深处藏着一间小小的农家乐——喜来眠。</p>
-                <p>吴邪打理小店，胖子掌勺做饭，小哥守着山野岁岁年年。没有城市喧嚣，只有柴火、晚风、猫狗与三餐烟火。</p>
-                <p>这里是《雨村笔记》里三人安稳的归宿，也是所有稻米心中最温柔的世外桃源。山间四季分明，春有茶田，夏有清溪，秋有桂花，冬有落雪。</p>
-                <p>凡路过雨村之人，皆可推门歇脚，一碗热汤，一间小屋，不问来路，只享清闲。</p>
-            </div>
-            <div class="about-slider">
-                <div class="slider-wrapper">
-                    <img class="slider-img active" src="about1.jpg" alt="喜来眠小院外观">
-                    <img class="slider-img" src="about2.jpg" alt="喜来眠竹制门头">
-                    <img class="slider-img" src="about3.jpg" alt="喜来眠室内厅堂">
-                    <img class="slider-img" src="about4.jpg" alt="喜来眠后厨厨房">
-                </div>
-                <div class="slider-dots">
-                    <span class="dot active" onclick="changeSlide(0)"></span>
-                    <span class="dot" onclick="changeSlide(1)"></span>
-                    <span class="dot" onclick="changeSlide(2)"></span>
-                    <span class="dot" onclick="changeSlide(3)"></span>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 小院三人 -->
-    <section id="character" style="background:#edf3f0">
-        <h2 class="sec-title">小院常住三人</h2>
-        <div class="char-box">
-            <div class="char-card">
-                <img src="wuxie.jpg" alt="吴邪">
-                <h3>吴邪</h3>
-                <p>农家乐老板，打理喜来大小琐事，温和通透，守着身边两人安稳度日。</p>
-            </div>
-            <div class="char-card">
-                <img src="qiling.jpg" alt="张起灵">
-                <h3>张起灵</h3>
-                <p>常静坐山间巡山喂鸡，同时兼任收银员，沉默温柔，从此人间有归处。</p>
-            </div>
-            <div class="char-card">
-                <img src="pangzi.jpg" alt="王胖子">
-                <h3>王胖子</h3>
-                <p>农家乐大厨，厨艺一绝，幽默热闹，撑起喜来大半烟火气。</p>
-            </div>
-        </div>
 
-        <!-- 新增：随即到访人员板块 -->
-        <h3 class="guest-title">随即到访人员</h3>
-        <div class="char-box">
-            <div class="char-card">
-                <img src="xieyc.jpg" alt="解雨臣">
-                <h3>解雨臣</h3>
-                <p>时常抽空前来雨村小住，擅长打理花草，偶尔下厨帮忙，待人温柔细致。</p>
-            </div>
-            <div class="char-card">
-                <img src="heixiazi.jpg" alt="黑瞎子">
-                <h3>黑瞎子</h3>
-                <p>随小花一同到访，爱开玩笑，最爱胖子做的下酒菜，闲时进山散步。</p>
-            </div>
-            <div class="char-card">
-                <img src="huoxiuxiu.jpg" alt="霍秀秀">
-                <h3>霍秀秀</h3>
-                <p>活泼灵动，每次来都会带各式小零食，喜欢在小院拍照、陪大家闲谈。</p>
-            </div>
-        </div>
-    </section>
-    <!-- 线上预定 -->
-    <section id="book">
-        <h2 class="sec-title">线上预定</h2>
-        <div class="book-box">
-            <p class="book-desc">喜来眠线上预定开启！无需到店排队，提前预定山野家常菜、小吃饮品，沉浸式感受雨村烟火三餐。<br />三餐四季，山野风味，静待稻米奔赴而来。</p>
-            <button class="book-btn" onclick="alert('预定功能开放！留言菜品、到店时间即可预留～')">立即预定</button>
-        </div>
-    </section>
-    <!-- 菜品菜单 -->
-    <section id="food" style="background:#edf3f0">
-        <h2 class="sec-title">胖子拿手菜单</h2>
-        <h3 style="text-align:center;margin:20px 0 10px;color:#42594f">山野家常菜</h3>
-        <div class="menu-wrap">
-            <div class="menu-item" onclick="openFoodModal('农家土鸡锅','food-jitang.jpg','农家土鸡锅是招牌，散养土鸡慢炖数小时，汤色金黄软烂，原汁原味暖心暖胃。')">
-                <h3>农家土鸡锅</h3>
-                <p>散土鸡文火慢炖，鲜香入味</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('清水河鱼','food-qingheyu.jpg','山间活水河鱼，无土腥味，清淡鲜甜老少皆宜。')">
-                <h3>清水河鱼</h3>
-                <p>活水鲜鱼，清甜爽口</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('腊肉炒笋','food-larousun.jpg','自制烟熏腊肉搭配春笋，层次丰富春日限定。')">
-                <h3>腊肉炒笋</h3>
-                <p>咸香脆嫩，山野风味</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('清炒时蔬','food-shicai.jpg','山间新鲜蔬菜少油清炒，清爽解腻。')">
-                <h3>清炒时蔬</h3>
-                <p>原生态时令鲜蔬</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('山野菌菇汤','food-yungutang.jpg','多种野生菌晾晒慢熬，温润滋补。')">
-                <h3>山野菌菇汤</h3>
-                <p>菌香浓郁暖心靓汤</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('鸡汤汆海蚌','food-jitanghaibang.jpg','老母鸡汤配鲜蚌，鲜而不腻山海风味。')">
-                <h3>鸡汤汆海蚌</h3>
-                <p>汤鲜蚌嫩</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('墨脱石锅鸡','food-shiguoji.jpg','石锅锁鲜，鸡肉紧实带淡淡草木香。')">
-                <h3>墨脱石锅鸡</h3>
-                <p>风味独特</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('蟹黄拌饭','food-xiehuangfan.jpg','手工拆蟹，蟹黄浓郁裹满米饭。')">
-                <h3>蟹黄拌饭</h3>
-                <p>鲜香醇厚</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('田螺酿肉','food-tianluorou.jpg','田螺填入肉馅，焖煮入味地道山味。')">
-                <h3>田螺酿肉</h3>
-                <p>Q弹咸香</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('小鸡炖蘑菇','food-xiaojidumogu.jpg','土鸡配干蘑，汤汁浓郁暖胃。')">
-                <h3>小鸡炖蘑菇</h3>
-                <p>烟火十足</p>
-            </div>
-        </div>
-        <h3 style="text-align:center;margin:40px 0 10px;color:#42594f">特色小吃</h3>
-        <div class="menu-wrap">
-            <div class="menu-item" onclick="openFoodModal('手工糍粑','food-ciba.jpg','手工捶打，红糖黄豆粉甜而不腻。')">
-                <h3>手工糍粑</h3>
-                <p>软糯香甜</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('桂花糕','food-guihuagao.jpg','秋日桂花制糕，清香温润。')">
-                <h3>桂花糕</h3>
-                <p>松软清甜</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('茶叶蛋','food-chayedan.jpg','山泉清茶卤制，茶香入蛋。')">
-                <h3>茶叶蛋</h3>
-                <p>清淡解馋</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('雨仔参点心','food-yuzican.jpg','淡参香细腻不油腻。')">
-                <h3>雨仔参点心</h3>
-                <p>温润适口</p>
-            </div>
-        </div>
-        <h3 style="text-align:center;margin:40px 0 10px;color:#42594f">专属饮品</h3>
-        <div class="menu-wrap">
-            <div class="menu-item" onclick="openFoodModal('山间清茶','food-qingsha.jpg','高山山泉冲泡回甘。')">
-                <h3>山间清茶</h3>
-                <p>清雅静心</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('桂花米酒','food-guihuajiu.jpg','低度清甜桂香浓郁。')">
-                <h3>桂花米酒</h3>
-                <p>微醺柔和</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('冰镇酸梅汤','food-suanmeitang.jpg','古法熬制解暑。')">
-                <h3>冰镇酸梅汤</h3>
-                <p>酸甜冰爽</p>
-            </div>
-            <div class="menu-item" onclick="openFoodModal('远山净儿','food-yuanjingjinger.jpg','草木清泉纯粹回甘。')">
-                <h3>远山净儿</h3>
-                <p>清冽天然</p>
-            </div>
-        </div>
-    </section>
-    <!-- 菜品弹窗 -->
-    <div class="food-modal" id="foodModal">
-        <div class="modal-content">
-            <img class="modal-img" id="modalImg" src="" alt="菜品图">
-            <div class="modal-text">
-                <h3 id="modalTitle"></h3>
-                <p id="modalDesc"></p>
-            </div>
-            <button class="close-btn" onclick="closeFoodModal()">关闭</button>
-        </div>
-    </div>
-    <!-- 稻米活动（抽奖放入此处） -->
-    <section id="activity">
-        <h2 class="sec-title">稻米专属活动</h2>
-        <ul style="font-size:18px;line-height:2.2;padding-left:20px;">
-            <li>8月17稻米节专场，发放明信片周边</li>
-            <li>四季采茶、溪游、围炉打卡活动</li>
-            <li>消费满817赠送稻米节伴手礼</li>
-            <li>吴山居伴手礼周边售卖 <button class="look-btn" onclick="openGoodsModal()">点击查看</button></li>
-            <li>集章卡集齐兑换限定周边</li>
-            <li>留言墙记录雨村故事</li>
-            <li>线下稻米交流会定期举办</li>
-        </ul>
-        <!-- 抽奖区域 -->
-        <div class="lottery-wrap">
-            <h3 class="lottery-title">拼团抽奖活动</h3>
-            <div class="rate-text">
-                再来一次：20%｜贴纸：5%｜门票：5%<br>
-                钥匙扣：2%｜信件：1%｜钥匙套：1%｜伴手礼：0.3%｜谢谢惠顾：65.7%
-                 可用“F80891693k”
-            </div>
-            <button class="draw-main-btn" id="openLotBtn">参与抽奖</button>
-            <br>
-            <button class="record-btn" id="openRecordBtn">我的中奖记录</button>
-        </div>
-    </section>
-    <!-- 周边图片弹窗 -->
-    <div class="goods-mask" id="goodsMask">
-        <div class="goods-box">
-            <img class="goods-img" src="pintuan.jpg" alt="吴山居伴手礼周边">
-            <button class="goods-close" onclick="closeGoodsModal()">关闭图片</button>
-        </div>
-    </div>
-    <!-- 抽奖弹窗 -->
-    <div class="lottery-mask" id="lotMask">
-        <div class="lottery-dialog">
-            <h3>输入专属抽奖码</h3>
-            <input id="lotCodeInput" placeholder="区分大小写" onkeydown="if(event.key==='Enter')subBtn.click()">
-            <div class="tip-text" id="tipDom"></div>
-            <div class="prize-show" id="prizeDom"></div>
-            <div class="tip-save" id="saveTip">记得截图保存页面，找团咪兑换奖品</div>
-            <div class="dialog-btns">
-                <button class="close-code-btn" id="closeLot">关闭</button>
-                <button class="submit-code-btn" id="submitLotCode">核验抽奖</button>
-            </div>
-        </div>
-    </div>
-    <!-- 中奖记录弹窗 -->
-    <div class="record-mask" id="recordMask">
-        <div class="record-dialog">
-            <h3>我的中奖记录</h3>
-            <div class="record-list" id="recordBox"></div>
-            <div class="dialog-btns" style="justify-content:center;">
-                <button class="close-code-btn" id="closeRecord">关闭</button>
-            </div>
-        </div>
-    </div>
-    <!-- 留言墙【完全保留你原版，无任何修改】 -->
-    <section id="message" style="background:#edf3f0">
-        <h2 class="sec-title">稻米留言墙</h2>
-        <!-- 新增自定义昵称输入框 -->
-        <input class="msg-name-input" id="msgNameInput" placeholder="请输入你的昵称">
-        <textarea class="msg-input" id="msgInput" placeholder="写下你对雨村、铁三角想说的话"></textarea>
-        <button class="submit" onclick="addMsg()">提交留言</button>
-        <div class="msg-list" id="msgBox">
-            <div class="msg-item">
-                <div class="msg-user">稻米小晚 · 2025.08.17</div>
-                <p>雨村是所有人的避风港，愿三人岁岁平安。</p>
-            </div>
-            <div class="msg-item">
-                <div class="msg-user">赴山海 · 2025.09.02</div>
-                <p>向往平淡山居，三餐相伴足矣。</p>
-            </div>
-            <div class="msg-item">
-                <div class="msg-user">稻米岁岁 · 2025.10.01</div>
-                <p>青山不改，绿水长流，后会有期。</p>
-            </div>
-            <div class="msg-item">
-                <div class="msg-user">林间听风 · 2025.10.15</div>
-                <p>喜来眠治愈所有遗憾。</p>
-            </div>
-            <div class="msg-item">
-                <div class="msg-user">念灵归 · 2025.11.01</div>
-                <p>人间有归处，便是雨村。</p>
-            </div>
-        </div>
-    </section>
-    <!-- 农家乐地址 -->
-    <section>
-        <h2 class="sec-title">农家乐地址</h2>
-        <div class="address-box">
-            <p style="font-size:20px;margin-bottom:12px">雨村深山溪边 · 喜来眠农家乐</p>
-            <p style="font-size:17px">群山环绕，清溪竹篱，三餐烟火</p>
-            <p style="margin-top:16px;font-size:16px">每日营业</p>
-        </div>
-    </section>
-    <footer>
-        <p>喜来眠同人官网 | 雨村笔记</p>
-        <p style="margin-top:10px">青山不改，绿水长流</p>
-    </footer>
-<script>
-// 页面加载提示弹窗控制
-const tipMask = document.getElementById('tipMask');
-function closeTipModal(){
-    tipMask.style.display = 'none';
-}
-tipMask.addEventListener('click', e=>{
-    if(e.target === tipMask){
-        closeTipModal();
-    }
-})
-// 轮播自动切换【修复原代码change()错误】
-let currentSlide = 0;
-const slides = document.querySelectorAll('.slider-img');
-const dots = document.querySelectorAll('.dot');
-function changeSlide(index) {
-    slides[currentSlide].classList.remove('active');
-    dots[currentSlide].classList.remove('active');
-    currentSlide = index;
-    slides[currentSlide].classList.add('active');
-    dots[currentSlide].classList.add('active');
-}
-setInterval(() => {
-    let next = (currentSlide + 1) % slides.length;
-    changeSlide(next);
-}, 5000);
-// 菜品弹窗
-function openFoodModal(title, img, desc) {
-    document.getElementById('modalTitle').innerText = title;
-    document.getElementById('modalImg').src = img;
-    document.getElementById('modalDesc').innerText = desc;
-    document.getElementById('foodModal').style.display = 'flex';
-}
-function closeFoodModal() {
-    document.getElementById('foodModal').style.display = 'none';
-}
-document.getElementById('foodModal').addEventListener('click', e => {
-    if (e.target === e.currentTarget) {
-        closeFoodModal();
-    }
-});
-// 周边图片弹窗函数
-const goodsMask = document.getElementById('goodsMask');
-function openGoodsModal(){
-    goodsMask.style.display = 'flex';
-}
-function closeGoodsModal(){
-    goodsMask.style.display = 'none';
-}
-goodsMask.addEventListener('click', e=>{
-    if(e.target === goodsMask){
-        closeGoodsModal();
-    }
-})
-// 留言提交（自定义昵称，无随机名称）
-function addMsg() {
-    const nameEl = document.getElementById('msgNameInput');
-    const inputEl = document.getElementById('msgInput');
-    const boxEl = document.getElementById('msgBox');
-    let userName = nameEl.value.trim();
-    let val = inputEl.value.trim();
-    // 判空
-    if (!userName) {
-        alert('请输入你的昵称！');
-        return;
-    }
-    if (!val) {
-        alert('请输入留言内容！');
-        return;
-    }
-    let d = new Date();
-    let year = d.getFullYear();
-    let month = String(d.getMonth() + 1).padStart(2, '0');
-    let day = String(d.getDate()).padStart(2, '0');
-    let timeStr = `${year}.${month}.${day}`;
-    let item = document.createElement('div');
-    item.className = 'msg-item';
-    item.innerHTML = `<div class="msg-user">${userName} · ${timeStr}</div><p>${val}</p>`;
-    boxEl.prepend(item);
-    // 清空输入框
-    nameEl.value = '';
-    inputEl.value = '';
-}
-// 抽奖全局变量
-const lotMask = document.getElementById('lotMask');
-const recordMask = document.getElementById('recordMask');
-const lotInput = document.getElementById('lotCodeInput');
-const tipDom = document.getElementById('tipDom');
-const prizeDom = document.getElementById('prizeDom');
-const saveTip = document.getElementById('saveTip');
-const openLotBtn = document.getElementById('openLotBtn');
-const openRecordBtn = document.getElementById('openRecordBtn');
-const closeLot = document.getElementById('closeLot');
-const closeRecord = document.getElementById('closeRecord');
-const subBtn = document.getElementById('submitLotCode');
-const recordBox = document.getElementById('recordBox');
-let usedCodes = JSON.parse(localStorage.getItem('usedLot')) || [];
-let prizeRecords = JSON.parse(localStorage.getItem('prizeRecords')) || [];
-let extraCount = 0;
-// 奖品权重
-const prizeList = [
-    { name: "谢谢惠顾", w: 6570 },
-    { name: "再来一次", w: 2000 },
-    { name: "贴纸一张", w: 500 },
-    { name: "参观门票一张", w: 500 },
-    { name: "钥匙扣一个", w: 200 },
-    { name: "信件一封", w: 100 },
-    { name: "钥匙套一个", w: 100 },
-    { name: "伴手礼一份", w: 30 }
-];
-let totalW = prizeList.reduce((a, b) => a + b.w, 0);
-// 抽奖码库
-const codeArr = [
-"F80891693k", "R45523269x", "A27795399m", "H36499492k", "V39278765k",
-     "C16197743z", "T20256457g", "A54954512l", "A23533654j", "S71047030h",
-     "G79470173b", "K49230526y", "Z69186609q", "V80713085q", "T99341194u",
-     "I56720090l", "H85130414q", "I11966430w", "N93584141a", "S99714141a",
-     "U29623563u", "F72651566n", "M50342080x", "G30419269y", "J35965914c",
-     "N16169028e", "Z58411995d", "F96071699s", "S40167181i", "E50503328i",
-     "H40894825r", "I95675992d", "L39276450s", "J75512038b", "N52994443e",
-     "P96010490i", "Q72010807e", "C96325815x", "D55798408j", "B91267157c",
-     "M27701630k", "C10372867j", "O51702637k", "M52273433b", "P82516682f",
-     "O11483682d", "E91885716o", "R56196123k", "M89474693o", "F33563565x",
-     "Z49089477l", "X73594574j", "A29524295p", "Z81183322n", "A49063996n",
-     "H16245984o", "E71837829x", "U24605824d", "P31458126x", "F61843641i",
-     "K33480718c", "M32820303h", "H93329890j", "D53293984d", "Y16875545n",
-     "P74865797a", "R35980052t", "Y55538347m", "V92245046u", "A42563968e",
-     "L46352311p", "K67730072a", "G22305556m", "O41347060w", "D99557442y",
-     "R11670344o", "V35695820d", "Z24192095c", "N25785197h", "S22898333t",
-     "S54913303q", "T33009287l", "F68921334d", "L35779316a", "L54031201m",
-     "V73358484q", "B81471181z", "R30258572z", "V31308224q", "Y98300025v",
-     "U74647573u", "J92530272p", "J58480427y", "C57648806v", "C68352663v",
-     "F30036867j", "J77874275k", "F75124972g", "Z32503365y", "S40384859l",
-     "C55237346i", "B78586802s", "Y43512972x", "N14779065s", "V27415468f",
-     "N77219625k", "F82902788m", "W94887529m", "G89802501l", "O69910794s",
-     "Q19809147d", "J56064114c", "R43235234s", "K94700250w", "N71544590k",
-     "A75184626w", "R21604956g", "I36305699j", "H46056902x", "A76244435i",
-     "O10299579p", "I91156524q", "G82538964o", "G97458712c", "L57694823n",
-     "F76840118s", "K80884803r", "O90581671b", "G38070925j", "Q29249313o",
-     "J56545689q", "T42242251m", "C61780124j", "Y47423696q", "X27680460s",
-     "Y54716288t", "W59790924m", "G81562649m", "C63237728d", "W99309019r",
-     "E27404802m", "S49751791o", "D81306259u", "H97736690b", "W47327018z","O96941420x", "V52151407j", "Q47446434j", "O10667552b", "G40392529f",
-     "A62567172n", "W16570044j", "P84345673d", "E81348170i", "L27266925o",
-     "O43035950r", "B33846006p", "X61261199r", "B26972969f", "O85677842g",
-     "I74858420h", "I31030164y", "X78589009e", "E94006565f", "R89845426m",
-     "S98911989u", "P96683458i", "O57845304x", "Z48463075v", "H25701772k",
-     "M77068538f", "D97707773k", "E37272536y", "S32285968g", "X23645330r",
-     "I86847250z", "W50500249h", "H92781402y", "C89777084t", "V50089390m",
-     "J49458798r", "P38492150h", "P29060906k", "R96318412s", "I54727415q",
-     "Q19898501v", "Y41618628j", "X86462573s", "W74286670g", "K17437337r",
-     "X97882607t", "K48891316i", "U23607700j", "O47340043b", "R29036029v",
-     "U72711811c", "N55862894y", "Z23693583k", "C85244745q", "A82165056l",
-     "Q44274461r", "F62449928p", "V92902376l", "X35408965t", "V32948734c"
-];
- const codeSet = new Set(codeArr);
- // 打开抽奖弹窗
- openLotBtn.onclick = () => {
-     lotInput.value = '';
-     tipDom.style.display = 'none';
-     prizeDom.style.display = 'none';
-     saveTip.style.display = 'none';
-     extraCount = 0;
-     lotMask.style.display = 'flex';
- };
- // 关闭抽奖弹窗
- closeLot.onclick = () => {
-     lotMask.style.display = 'none';
-     extraCount = 0;
- };
- // 遮罩点击关闭
- lotMask.onclick = e => {
-     if (e.target === lotMask) {
-         lotMask.style.display = 'none';
-         extraCount = 0;
-     }
- };
- // 打开中奖记录弹窗
- openRecordBtn.onclick = () => {
-     let html = '';
-     if (prizeRecords.length === 0) {
-         html = '<div class="empty-tip">暂无中奖记录</div>';
-     } else {
-         prizeRecords.forEach((item, idx) => {
-             html += `<div class="record-item">${idx + 1}. 抽奖码：${item.code}｜${item.date}｜奖品：${item.prize}</div>`;
-         });
-     }
-     recordBox.innerHTML = html;
-     recordMask.style.display = 'flex';
- };
- // 关闭中奖记录弹窗
- closeRecord.onclick = () => {
-     recordMask.style.display = 'none';
- };
- recordMask.onclick = e => {
-     if (e.target === recordMask) {
-         recordMask.style.display = 'none';
-     }
- };
- // 抽奖执行完整闭环【修复再来一次逻辑】
- subBtn.onclick = () => {
-     let code = lotInput.value.trim();
-     tipDom.style.display = 'none';
-     prizeDom.style.display = 'none';
-     saveTip.style.display = 'none';
-     if (!code) {
-         tipDom.innerText = '请输入抽奖码';
-         tipDom.style.display = 'block';
-         return;
-     }
-     if (!codeSet.has(code)) {
-         tipDom.innerText = '抽奖码无效，区分大小写';
-         tipDom.style.display = 'block';
-         return;
-     }
-     if (usedCodes.includes(code) && extraCount <= 0) {
-         tipDom.innerText = '该码已抽过，无法重复使用';
-         tipDom.style.display = 'block';
-         return;
-     }
-     let r = Math.floor(Math.random() * totalW);
-     let res = '谢谢惠顾';
-     let sum = 0;
-     for (let p of prizeList) {
-         sum += p.w;
-         if (r < sum) {
-             res = p.name;
-             break;
-         }
-     }
-     prizeDom.innerText = `中奖：${res}`;
-     prizeDom.style.display = 'block';
-     let now = new Date();
-     let year = now.getFullYear();
-     let month = String(now.getMonth() + 1).padStart(2, '0');
-     let day = String(now.getDate()).padStart(2, '0');
-     let dateStr = `${year}.${month}.${day}`;
-     if(res !== "再来一次" && extraCount <= 0){
-         if (!usedCodes.includes(code)) {
-             usedCodes.push(code);
-             localStorage.setItem('usedLot', JSON.stringify(usedCodes));
-         }
-     }
-     prizeRecords.push({ code: code, date: dateStr, prize: res });
-     localStorage.setItem('prizeRecords', JSON.stringify(prizeRecords));
-     if (res !== '谢谢惠顾') {
-         saveTip.style.display = 'block';
-     }
-     if (res === '再来一次') {
-         extraCount += 1;
-         tipDom.innerText = '获得再来一次！可继续抽奖一次。';
-         tipDom.style.display = 'block';
-     }else{
-         extraCount = 0;
-     }
- };
- </script>
-</body>
-</html>
+        .banner-text {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--wushanju-beige);
+        }
+
+        .banner-title {
+            font-size: 60px;
+            letter-spacing: 12px;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .banner-desc {
+            font-size: 18px;
+            letter-spacing: 3px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+
+        .banner-line {
+            width: 120px;
+            height: 1px;
+            background: var(--wushanju-red);
+            margin: 0 auto 40px;
+        }
+
+        /* 通用板块样式 */
+        .section {
+            max-width: 1400px;
+            margin: 120px auto;
+            padding: 0 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            letter-spacing: 6px;
+            color: var(--wushanju-dark);
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .section-title p {
+            color: var(--wushanju-gray);
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        /* 山居溯源板块 */
+        .source-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .source-text p {
+            font-size: 16px;
+            color: var(--wushanju-brown);
+            text-indent: 2em;
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+
+        .source-feature {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .source-feature span {
+            padding: 6px 18px;
+            border: 1px solid var(--wushanju-gray);
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--wushanju-gray);
+        }
+
+        .source-img {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #E8E2D9 0%, #D1C8BC 100%);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--wushanju-gray);
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        /* 馆藏物件板块 */
+        .goods-wrap {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .goods-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .goods-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .goods-img {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #F0EBE3 0%, #E5DDD0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--wushanju-gray);
+            font-size: 15px;
+        }
+
+        .goods-info {
+            padding: 25px;
+        }
+
+        .goods-info h3 {
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            color: var(--wushanju-dark);
+            font-weight: normal;
+        }
+
+        .goods-info p {
+            font-size: 14px;
+            color: var(--wushanju-gray);
+            line-height: 1.7;
+        }
+
+        /* 人物纪事板块 */
+        .people-wrap {
+            background: #fff;
+            padding: 60px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .people-item {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .people-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .people-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D1C8BC 0%, #B8AEA0 100%);
+            flex-shrink: 0;
+        }
+
+        .people-text h3 {
+            font-size: 22px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            color: var(--wushanju-dark);
+            font-weight: normal;
+        }
+
+        .people-text p {
+            font-size: 15px;
+            color: var(--wushanju-brown);
+            line-height: 1.9;
+        }
+
+        /* 留言笺语板块 */
+        .msg-wrap {
+            background: var(--wushanju-dark);
+            padding: 60px;
+            border-radius: 8px;
+            color: var(--wushanju-beige);
+            text-align: center;
+        }
+
+        .msg-title h2 {
+            color: var(--wushanju-beige);
+        }
+
+        .msg-input {
+            width: 100%;
+            max-width: 600px;
+            height: 120px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            margin: 30px auto;
+            padding: 20px;
+            color: var(--wushanju-beige);
+            font-size: 15px;
+            resize: none;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+
+        .msg-input:focus {
+            border-color: var(--wushanju-red);
+        }
+
+        .msg-btn {
+            padding: 12px 40px;
+            background: var(--wushanju-red);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .msg-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--wushanju-dark);
+            color: var(--wushanju-gray);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .nav-list {
+                display: none;
+            }
+
+            .banner-title {
+                font-size: 36px;
+                letter-spacing: 6px;
+            }
+
+            .source-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .goods-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .people-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section {
+                margin: 80px auto;
+            }
+</style</head>
+<!-- 顶部导航 -->
+    <div class="nav-container">
+<div class="logo<span>WUSHANJU · 西子旧宅</span><ul class="nav-list">
+<a href="#home">首页</a></li>
+                <a href="#source">山居溯源</a><li<a href="#goods"></li>
+                <li><a href="#people">人物</li>
+                <li><a href="#msg">留言笺</li></ul>
+</div>
+   <!-- 首页横幅 -->
+   <section class="banner" id="home">
+       <div class="banner-text<h1 class="banner-title">吴</h1>
+<div class="banner</div>
+           <p class="banner-desc">西子湖畔，老台门庭，藏半生</p>
+           <p class="banner-desc">青石板落岁，灯笼照旧宅</div</section><!-- 山居溯源<section class="section" id="source<div class="section-title">
+           <h2>山居溯源</h2>
+           <p>徽派风骨 · 宋式古韵 · 人间归处</div><div class="source-wrap">
+            <div class="source-text"><p>吴山居坐落于杭州西子湖畔，是贯穿盗墓笔记全书的核心地标。宅院承袭南宋民居形制，融合徽派建筑精髓，青石板铺庭、花格窗映影、老台门立院，一盏仿古灯笼悬于檐下，藏尽江南老宅的静谧与</p>
+<p>这里从来不止是一间古董铺子，更是铁三角的避风港湾。踏过经年石板，推开斑驳木门，世间风雨皆止于庭院之外，余下的是烟火寻常、岁月安然，是三人岁岁年年的温柔归处。<div class="source-feature"><span>南宋</span>
+<span>徽派</span>
+<span>古董文</span><span>人间</span></div>
+</div>
+           <div class="source-img">吴山居 · 庭院</div></div>
+</section>
+
+   <!-- 馆藏物件 -->
+<section class="section" id="goods">
+<div class="section<h</h2>
+            <p>方寸旧物 · </p></div>
+<div class="goods<div class="goods-card">
+<div class="goods-img">青铜古器陈列</div>
+                <div class="goods-info"><h3></h3<p>历朝青铜杂器，锈迹覆岁月纹路，每一件器物都藏着古墓尘封的故事，是山居最珍贵的馆藏。</div</div><div class="goods-card">
+                <div class="goods-img"></div<div class="goods-info">
+                   <h3>传世古籍</h3><p>泛黄纸页承载古今秘闻，笔录山川地貌、古墓机关，是行走世间的</p></div>
+</div>
+           <div class="goods-card<div class="goods-img">民俗老</div>
+               <div class="goods-info<h3>江南民俗旧物</h3>
+                    <p>老灯笼、旧木具、古茶具，寻常旧物沉淀烟火岁月，拼凑出山居温柔日常</p>
+                </div>
+            </div</section><!-- 人物纪事<section class="section" id="people<div class="section-title">
+           <h2>山居纪事</h2>
+           <p>三人同行 ·</p></div>
+<div class="people<div class="people-item">
+<div class="people</div>
+<div class="people<h3>吴邪 · </h3><p>吴山居的守院人，遍历山河险途，阅尽世间诡事，最终归守西子湖畔旧宅。褪去天真莽撞，沉淀温柔沉稳，以一间老宅收纳半生风雨，守一方</p></div>
+</div>
+           <div class="people-item<div class</div<div class="people-text">
+                   <h3>王胖子 · 市井侠者</h3>
+                    <p>随性坦荡，重情重义，是山居最鲜活的烟火气。半生闯荡江湖，嬉笑化解凶险，始终伴于左右，以赤诚热血，护挚友岁岁平安。</div></div>
+<div class="people<div class="people-avatar"><div class="people-text">
+<h3>张起灵 · 人间归</h3>
+<p>身负千年宿命，踏遍孤寂长夜，终有归途。吴山居的灯火，是他漫长岁月里唯一的人间暖意，山河辽阔，自此有栖身之所。</div</div></div>
+</section>
+
+   <!-- 留言笺语 --><section class="section" id="msg"><div class="msg-wrap">
+            <div class="section-title msg<h2>山居笺语</h2>
+                <p>落笔寄情 · 敬山海与归途</div<textarea class="msg-input" placeholder="在此留下你与吴山居、与铁三角的专属</textarea>
+<button class="msg-btn">留存笺语</div</section><!-- 页脚<footer><p>吴山居 WUSHANJU | 盗墓笔记同人沉浸式官网</p>
+        <p>青山不改 绿水长流 | 后会有期 岁岁无忧</footer><!-- 简单交互<script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 留言按钮点击提示
+        const btn = document.querySelector('.msg-btn');
+        btn.addEventListener('click', () => {
+            alert('笺语已留存，山居岁岁候归人✨');
+            document.querySelector('.msg-input').value = '';
+        });
+   </body</html>
